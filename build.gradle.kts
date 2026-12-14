@@ -26,6 +26,12 @@ buildscript {
     }
 }
 
+repositories {
+    maven(url = "https://maven.aliyun.com/repository/public/")
+    mavenLocal()
+    mavenCentral()
+}
+
 plugins.apply("io.github.fvarrui.javapackager.plugin")
 
 val versionConfig = "${rootProject.projectDir.path}/src/main/resources/version.json"
@@ -135,12 +141,6 @@ dependencies {
     }
     implementation("com.caucho:hessian:4.0.66")
     implementation("com.esotericsoftware:kryo:5.5.0")
-}
-
-repositories {
-    maven(url = "https://maven.aliyun.com/repository/public/")
-    mavenLocal()
-    mavenCentral()
 }
 
 tasks.test {
