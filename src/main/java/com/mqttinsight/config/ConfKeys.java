@@ -24,4 +24,7 @@ public final class ConfKeys {
     public static final String CERT_OPEN_DIALOG_PATH = "certOpenDialogPath";
     public static final String EXPORT_SAVE_DIALOG_PATH = "exportSaveDialogPath";
     public static final String SCHEMA_OPEN_DIALOG_PATH = "schemaOpenDialogPath";
+    public static final String MCP_PORT = "mcpPort";
+    public static final String MCP_TOKEN_HASH = "mcpTokenHash";
+    public static final String MCP_ENABLED = "mcpEnabled";
 }

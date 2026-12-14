@@ -1,0 +1,24 @@
+name: Verify MqttInsight
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Start loopback MQTT broker
+        run: docker run --detach --rm --network host eclipse-mosquitto:2 mosquitto -p 1883
+      - name: Run tests with a virtual display
+        env:
+          MQTT_INSIGHT_TEST_PORT: '1883'
+        run: xvfb-run -a sh ./gradlew --no-daemon test

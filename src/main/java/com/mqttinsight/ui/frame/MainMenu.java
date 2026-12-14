@@ -12,8 +12,14 @@ import javax.swing.*;
  */
 public class MainMenu extends JMenuBar {
 
+    private final McpMenu mcpMenu = new McpMenu();
+
     public MainMenu() {
         initMenu();
+    }
+
+    McpMenu mcpMenu() {
+        return mcpMenu;
     }
 
     public void initMenu() {
@@ -49,6 +55,8 @@ public class MainMenu extends JMenuBar {
             }
         ));
         this.add(viewMenu);
+
+        this.add(mcpMenu);
 
         JMenuItem helpMenu = Utils.UI.createMenu(LangUtil.getString("&Help"));
         helpMenu.add(Utils.UI.createMenuItem(LangUtil.getString("&About"),

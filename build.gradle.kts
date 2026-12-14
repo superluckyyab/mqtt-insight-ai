@@ -49,6 +49,7 @@ val requireModules = listOf(
     "java.sql",
     "java.scripting",
     "java.xml",
+    "jdk.httpserver",
     "jdk.dynalink",
     "jdk.unsupported",
     "jdk.management"
@@ -299,4 +300,3 @@ tasks.register<PackageTask>("packageForMac") {
 fun getIconFile(fileName: String): File {
     return File(projectDir.absolutePath + File.separator + "assets" + File.separator + fileName)
 }
-

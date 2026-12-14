@@ -22,12 +22,13 @@ import java.awt.event.WindowEvent;
 public class MainFrame extends StatePersistenceFrame {
 
     private static final Dimension MIN_DIMENSION = new Dimension(950, 600);
+    private final MainMenu mainMenu = new MainMenu();
 
     public MainFrame() {
         super(Const.APP_NAME, true);
         setMinimumSize(MIN_DIMENSION);
         setIconImages(Icons.WINDOW_ICON);
-        setJMenuBar(new MainMenu());
+        setJMenuBar(mainMenu);
         initGlobalComponentStyles();
 
         LogTab.instance();
@@ -49,6 +50,7 @@ public class MainFrame extends StatePersistenceFrame {
 
     @Override
     protected void onWindowOpened(WindowEvent e) {
+        mainMenu.mcpMenu().resumeIfEnabled();
         ConnectionManagerForm.open();
     }
 
@@ -98,6 +100,7 @@ public class MainFrame extends StatePersistenceFrame {
     }
 
     public void close() {
+        mainMenu.mcpMenu().stop();
         CodecSupportLoader.dispose();
         Configuration.instance().save();
         MainWindowForm.instance().close();

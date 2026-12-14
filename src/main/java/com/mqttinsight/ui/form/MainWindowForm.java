@@ -18,6 +18,8 @@ import org.slf4j.LoggerFactory;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.BiConsumer;
 
 /**
@@ -42,6 +44,34 @@ public class MainWindowForm {
 
     public JPanel getContentPanel() {
         return contentPanel;
+    }
+
+    public List<MqttInstanceTabPanel> getMqttTabs() {
+        List<MqttInstanceTabPanel> tabs = new ArrayList<>();
+        for (int index = 0; index < tabPanel.getTabCount(); index++) {
+            Component component = tabPanel.getComponentAt(index);
+            if (component instanceof MqttInstanceTabPanel mqttTab) {
+                tabs.add(mqttTab);
+            }
+        }
+        return tabs;
+    }
+
+    public MqttInstanceTabPanel getSelectedMqttTab() {
+        Component selected = tabPanel.getSelectedComponent();
+        return selected instanceof MqttInstanceTabPanel mqttTab ? mqttTab : null;
+    }
+
+    public void selectMqttTab(MqttInstanceTabPanel tab) {
+        tabPanel.setSelectedComponent(tab);
+    }
+
+    public void closeMqttTab(MqttInstanceTabPanel tab) {
+        int index = tabPanel.indexOfComponent(tab);
+        if (index >= 0 && tab.close()) {
+            tabPanel.removeTabAt(index);
+            System.gc();
+        }
     }
 
     private MainWindowForm() {
@@ -181,10 +211,7 @@ public class MainWindowForm {
         tabPanel.putClientProperty(FlatClientProperties.TABBED_PANE_TAB_CLOSE_TOOLTIPTEXT, LangUtil.getString("Close"));
         tabPanel.putClientProperty(FlatClientProperties.TABBED_PANE_TAB_CLOSE_CALLBACK, (BiConsumer<JTabbedPane, Integer>) (tabbedPane, tabIndex) -> {
             if (isMqttInstanceAtTab(tabIndex)) {
-                if (getMqttInstanceAtTab(tabIndex).close()) {
-                    tabPanel.removeTabAt(tabIndex);
-                    System.gc();
-                }
+                closeMqttTab((MqttInstanceTabPanel) tabbedPane.getComponentAt(tabIndex));
             } else {
                 tabPanel.removeTabAt(tabIndex);
             }

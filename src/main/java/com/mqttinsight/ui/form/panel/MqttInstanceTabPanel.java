@@ -37,6 +37,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
@@ -52,6 +53,8 @@ public abstract class MqttInstanceTabPanel extends JPanel implements MqttInstanc
     private static final int PREVIEW_PANEL_MIN_WIDTH = 370;
     @Getter
     protected final MqttProperties properties;
+
+    private final String mcpTabId = UUID.randomUUID().toString();
 
     protected ConnectionStatus connectionStatus = ConnectionStatus.CONNECTING;
     protected int reasonCode;
@@ -297,6 +300,14 @@ public abstract class MqttInstanceTabPanel extends JPanel implements MqttInstanc
         return messageViewPanel.getMessageTable();
     }
 
+    public String getMcpTabId() {
+        return mcpTabId;
+    }
+
+    public List<SubscriptionItem> getMcpSubscriptions() {
+        return List.copyOf(subscriptionListPanel.getSubscriptions());
+    }
+
     @Override
     public void addEventListener(InstanceEventListener eventListener) {
         eventListeners.add(eventListener);
@@ -458,10 +469,15 @@ public abstract class MqttInstanceTabPanel extends JPanel implements MqttInstanc
 
     @Override
     public void publishMessage(PublishedMqttMessage message) {
+        publishMessage(message, success -> { });
+    }
+
+    public void publishMessage(PublishedMqttMessage message, Consumer<Boolean> done) {
         doPublishMessage(message, success -> {
             if (success) {
                 applyEvent(l -> l.onMessage(message, null));
             }
+            done.accept(success);
         });
     }
 

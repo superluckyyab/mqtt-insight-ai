@@ -21,6 +21,16 @@ MqttInsight is an open source cross platform MQTT desktop client.
 * Provides charts such as message quantity statistics, message load statistics, and message content statistics;
 * Message search and filtering.
 
+## DeepSeek Harness MCP control
+
+Choose **MCP → Download MCP Configuration (dsh)...** to export `mqtt-insight.cordis.yml`. Confirm the local-control warning and keep this file private: its bearer token lets a holder control saved and open connections and read or publish MQTT messages. The MCP endpoint listens only on `127.0.0.1`.
+
+Start the app, then run `dsh web --patch "<absolute-path-to-mqtt-insight.cordis.yml>"`. Keep MqttInsight open while using the `list_connections`, `connect`, `select_tab`, `disconnect`, `subscribe`, `unsubscribe`, `publish`, and `recent_messages` tools. Connection IDs and tab IDs are available from `list_connections`.
+
+When running DeepSeek Harness from its source tree, run `pnpm dsh web --patch "<absolute-path>"` from the repository root.
+
+**MCP → Enable local MCP control** closes or resumes the listener and its enabled state persists across app restarts. Turn it off to stop local control immediately. Exporting another configuration replaces the active pairing and invalidates the previous token; keep the newly exported file private.
+
 ## Screenshots
 
 ![Screenshot1](screenshots/table_view.png)
